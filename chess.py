@@ -43,3 +43,20 @@ for how in ends:
     percent = ends[how] / len(games) * 100
     print(f"{how:<10} {ends[how]:>7,} {percent:5.1f}%")
 print("-" * 10)
+
+T = header.index("turns")
+
+total = 0
+shortest = int(games[0][T])
+longest = int(games[0][T])
+for game in games:
+    turns = int(game[T])
+    total = total + turns
+    if turns < shortest:
+        shortest = turns
+    if turns > longest:
+        longest = turns
+
+print(f"Average : {total / len(games):.1f}")
+print(f"Shortest: {shortest}")
+print(f"Longest : {longest}")
