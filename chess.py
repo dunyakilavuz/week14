@@ -108,3 +108,34 @@ for i in range(3):
     print(f"{i + 1}. {move:<4} {count:>6,}")
 
 print("-" * 10)
+
+O = header.index("opening_name")
+
+white_wins = {}
+black_wins = {}
+for game in games:
+    opening = game[O]
+    if game[W] == "white":
+        if opening in white_wins:
+            white_wins[opening] += 1
+        else:
+            white_wins[opening] = 1
+    elif game[W] == "black":
+        if opening in black_wins:
+            black_wins[opening] += 1
+        else:
+            black_wins[opening] = 1
+
+def top(counts, n):
+    pairs = []
+    for key in counts:
+        pairs.append((counts[key], key))
+    pairs.sort(reverse=True)
+    for i in range(n):
+        count, key = pairs[i]
+        print(f"{i + 1}. {key:<45} {count:>4}")
+
+print("WHITE")
+top(white_wins, 3)
+print("BLACK")
+top(black_wins, 3)
