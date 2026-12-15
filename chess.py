@@ -205,3 +205,26 @@ print(f"Big upsets    : {big_upsets:>5}")
 print(f"Percent       : {big_upsets / big * 100:.1f}%")
 
 print("-" * 10)
+
+top_move = ""
+for move in firsts:
+    if top_move == "" or firsts[move] > firsts[top_move]:
+        top_move = move
+
+n = len(games)
+print("=" * 34)
+print(f"{'LICHESS REPORT':^34}")
+print("=" * 34)
+print(f"{'Games':<20}{n:>14,}")
+print(f"{'Players':<20}{len(players):>14,}")
+print("-" * 34)
+print(f"{'White wins':<20}{wins['white'] / n * 100:>13.1f}%")
+print(f"{'Black wins':<20}{wins['black'] / n * 100:>13.1f}%")
+print(f"{'Draws':<20}{wins['draw'] / n * 100:>13.1f}%")
+print("-" * 34)
+print(f"{'Ends by resign':<20}{ends['resign'] / n * 100:>13.1f}%")
+print(f"{'Average turns':<20}{total / n:>14.1f}")
+print(f"{'Top first move':<20}{top_move:>14}")
+print(f"{'Played once':<20}{once / len(players) * 100:>13.1f}%")
+print(f"{'Upsets':<20}{upsets / decisive * 100:>13.1f}%")
+print("=" * 34)
