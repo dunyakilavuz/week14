@@ -60,3 +60,14 @@ for game in games:
 print(f"Average : {total / len(games):.1f}")
 print(f"Shortest: {shortest}")
 print(f"Longest : {longest}")
+
+print("-" * 10)
+short = {}
+for game in games:
+    if int(game[T]) <= 5:
+        how = game[V]
+        if how in short:
+            short[how] = short[how] + 1
+        else:
+            short[how] = 1
+print(short)
