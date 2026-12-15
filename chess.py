@@ -13,6 +13,7 @@ T = header.index("turns")
 first = games[0]
 print(first[W], first[T])
 
+print("-" * 10)
 wins = {}
 for game in games:
     side = game[W]
@@ -26,3 +27,19 @@ print(wins)
 for side in wins:
     percent = wins[side] / len(games) * 100
     print(f"{side:<6} {wins[side]:>7,} {percent:5.1f}%")
+
+V = header.index("victory_status")
+print("-" * 10)
+
+ends = {}
+for game in games:
+    how = game[V]
+    if how in ends:
+        ends[how] = ends[how] + 1
+    else:
+        ends[how] = 1
+
+for how in ends:
+    percent = ends[how] / len(games) * 100
+    print(f"{how:<10} {ends[how]:>7,} {percent:5.1f}%")
+print("-" * 10)
