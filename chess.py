@@ -71,3 +71,40 @@ for game in games:
         else:
             short[how] = 1
 print(short)
+print("-" * 10)
+
+M = header.index("moves")
+
+firsts = {}
+for game in games:
+    first = game[M].split()[0]
+    if first in firsts:
+        firsts[first] = firsts[first] + 1
+    else:
+        firsts[first] = 1
+
+print(len(firsts))
+
+print("Most common:")
+pairs = []
+for move in firsts:
+    pairs.append((firsts[move], move))
+
+pairs.sort(reverse=True)
+
+for i in range(3):
+    count, move = pairs[i]
+    print(f"{i + 1}. {move:<4} {count:>6,}")
+
+print("Least common:")
+pairs = []
+for move in firsts:
+    pairs.append((firsts[move], move))
+
+pairs.sort(reverse=False)
+
+for i in range(3):
+    count, move = pairs[i]
+    print(f"{i + 1}. {move:<4} {count:>6,}")
+
+print("-" * 10)
