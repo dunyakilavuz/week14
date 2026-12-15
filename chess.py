@@ -169,3 +169,39 @@ print(f"Played once : {once:,}")
 print(f"Percent     : {percent:.1f}%")
 
 print("-" * 10)
+
+WR = header.index("white_rating")
+BR = header.index("black_rating")
+
+decisive = 0
+upsets = 0
+for game in games:
+    winner = game[W]
+    white = int(game[WR])
+    black = int(game[BR])
+    if winner != "draw":
+        decisive += 1
+        if (winner == "white" and white < black) or \
+           (winner == "black" and black < white):
+            upsets += 1
+
+print(f"{upsets:,} of {decisive:,}")
+print(f"{upsets / decisive * 100:.1f}%")
+
+big = 0
+big_upsets = 0
+for game in games:
+    winner = game[W]
+    gap = int(game[WR]) - int(game[BR])
+    if winner != "draw" and (gap >= 300 or gap <= -300):
+        big += 1
+        if winner == "white" and gap <= -300:
+            big_upsets += 1
+        if winner == "black" and gap >= 300:
+            big_upsets += 1
+
+print(f"Big gap games : {big:,}")
+print(f"Big upsets    : {big_upsets:>5}")
+print(f"Percent       : {big_upsets / big * 100:.1f}%")
+
+print("-" * 10)
